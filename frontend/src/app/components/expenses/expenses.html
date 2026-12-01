@@ -1,0 +1,58 @@
+<div class="expense-container">
+
+  <div class="header">
+    <div class="header-left">
+      <button class="add-icon-btn" title="Add Expense" (click)="openAddModal()">+</button>
+      <h2 style="color: #dc3545; margin: 0;">Expenses</h2>
+    </div>
+  </div>
+
+  <div class="list-area">
+    @if (expenseList.length === 0) {
+      <p class="empty-msg">No expenses added yet.</p>
+    }
+
+    @for (item of expenseList; track item.id) {
+      <div class="list-item">
+        <div class="item-info">
+          <span class="item-desc">{{ item.description }}</span>
+          <span class="item-amount">-${{ item.amount }}</span>
+        </div>
+
+        <div class="item-actions">
+          <button class="icon-btn edit-btn" title="Edit" (click)="openEditModal(item)">✎</button>
+          <button class="icon-btn delete-btn" title="Delete" (click)="deleteExpense(item.id)">✖</button>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>
+
+@if (isModalOpen) {
+  <div class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-top: 0; color: #dc3545;">{{ editingId ? 'Edit Expense' : 'Add Expense' }}</h3>
+
+      @if (errorMessage) {
+        <div class="error-banner">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <div class="form-group">
+        <label>Description:</label>
+        <input type="text" [(ngModel)]="description" placeholder="e.g., Rent" />
+      </div>
+
+      <div class="form-group">
+        <label>Amount ($):</label>
+        <input type="number" [(ngModel)]="amount" placeholder="e.g., 1200" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+        <button class="save-btn" (click)="saveExpense()">{{ editingId ? 'Update' : 'Save' }}</button>
+      </div>
+    </div>
+  </div>}

@@ -1,0 +1,34 @@
+# Secrets & local environment overrides
+.env
+.env.*
+!.env.example
+application-local.properties
+application-prod.properties
+
+# Database data & backup container outputs
+pgdata/
+postgres-data/
+backups/
+*.sql
+*.dump
+*.sql.gz
+
+# Java / Maven (Spring Boot)
+target/
+*.jar
+*.war
+*.class
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# IntelliJ IDEA & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bottom-section {
+  display: flex;
+  gap: 20px;
+}
+
+.left-box, .right-box {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .bottom-section {
+    flex-direction: column;
+  }
+}

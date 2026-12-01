@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  border: 4px solid #333;
+  padding: 20px;
+  background-color: #f4f6f9;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Center and style the main title */
+h2 {
+  margin-top: 0;
+  color: #333;
+  text-align: center;
+}
+
+/* Forces the three boxes to sit in a perfectly spaced row */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* The individual white cards for the numbers */
+.stat-box {
+  flex: 1;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.stat-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-box .amount {
+  margin: 0;
+  font-size: 2.2em;
+  font-weight: bold;
+}
+
+/* Color coding the numbers */
+.income-box .amount { color: #28a745; }
+.expense-box .amount { color: #dc3545; }
+.balance-box .amount { color: #007bff; }
+
+@media (max-width: 768px) {
+  .stats-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
